@@ -7,6 +7,7 @@ import android.webkit.WebView;
 import android.webkit.WebSettings;
 import android.webkit.WebViewClient;
 import android.webkit.WebResourceRequest;
+import android.webkit.WebResourceError;
 import android.view.View;
 
 public class MainActivity extends Activity {
@@ -15,8 +16,7 @@ public class MainActivity extends Activity {
     private boolean usingLocal = false;
 
     private static final String REMOTE_URL =
-       private static final String REMOTE_URL =
-    "https://cdn.jsdelivr.net/gh/nmorsana55-cpu/AMUDA-LIVE-TV@main/app/src/main/assets/www/index.html";
+        "https://cdn.jsdelivr.net/gh/nmorsana55-cpu/AMUDA-LIVE-TV@main/app/src/main/assets/www/index.html";
 
     private static final String LOCAL_URL =
         "file:///android_asset/www/index.html";
@@ -57,7 +57,7 @@ public class MainActivity extends Activity {
             public void onReceivedError(
                 WebView view,
                 WebResourceRequest request,
-                android.webkit.WebResourceError error
+                WebResourceError error
             ) {
                 super.onReceivedError(view, request, error);
 

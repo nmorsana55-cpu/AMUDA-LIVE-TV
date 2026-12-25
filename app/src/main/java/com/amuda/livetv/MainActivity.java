@@ -15,7 +15,8 @@ public class MainActivity extends Activity {
     private boolean usingLocal = false;
 
     private static final String REMOTE_URL =
-        "https://raw.githubusercontent.com/nmorsana55-cpu/AMUDA-LIVE-TV/main/app/src/main/assets/www/index.html";
+       private static final String REMOTE_URL =
+    "https://cdn.jsdelivr.net/gh/nmorsana55-cpu/AMUDA-LIVE-TV@main/app/src/main/assets/www/index.html";
 
     private static final String LOCAL_URL =
         "file:///android_asset/www/index.html";

@@ -1,4 +1,3 @@
-```java
 package com.amuda.livetv;
 
 import android.app.Activity;
@@ -10,6 +9,7 @@ import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceError;
 import android.webkit.WebChromeClient;
 import android.webkit.ConsoleMessage;
+import android.webkit.WebResourceResponse;
 import android.util.Log;
 import android.view.View;
 
@@ -37,7 +37,6 @@ public class MainActivity extends Activity {
         webView = new WebView(this);
         setContentView(webView);
 
-        // تسجيل أخطاء JavaScript و HLS
         webView.setWebChromeClient(new WebChromeClient() {
 
             @Override
@@ -95,7 +94,7 @@ public class MainActivity extends Activity {
             public void onReceivedHttpError(
                 WebView view,
                 WebResourceRequest request,
-                android.webkit.WebResourceResponse response
+                WebResourceResponse response
             ) {
                 super.onReceivedHttpError(view, request, response);
 
@@ -127,4 +126,3 @@ public class MainActivity extends Activity {
         }
     }
 }
-```

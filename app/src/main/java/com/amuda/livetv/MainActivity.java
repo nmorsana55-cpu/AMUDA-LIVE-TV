@@ -1,4 +1,4 @@
-
+```java
 package com.amuda.livetv;
 
 import android.app.Activity;
@@ -8,6 +8,9 @@ import android.webkit.WebSettings;
 import android.webkit.WebViewClient;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceError;
+import android.webkit.WebChromeClient;
+import android.webkit.ConsoleMessage;
+import android.util.Log;
 import android.view.View;
 
 public class MainActivity extends Activity {
@@ -15,8 +18,8 @@ public class MainActivity extends Activity {
     private WebView webView;
     private boolean usingLocal = false;
 
-  private static final String REMOTE_URL =
-    "https://nmorsana55-cpu.github.io/AMUDA-LIVE-TV/app/src/main/assets/www/index.html";
+    private static final String REMOTE_URL =
+        "https://nmorsana55-cpu.github.io/AMUDA-LIVE-TV/app/src/main/assets/www/index.html";
 
     private static final String LOCAL_URL =
         "file:///android_asset/www/index.html";
@@ -34,11 +37,29 @@ public class MainActivity extends Activity {
         webView = new WebView(this);
         setContentView(webView);
 
+        // تسجيل أخطاء JavaScript و HLS
+        webView.setWebChromeClient(new WebChromeClient() {
+
+            @Override
+            public boolean onConsoleMessage(ConsoleMessage message) {
+
+                Log.e("AMUDA_WEBVIEW",
+                    "Message: " + message.message() +
+                    " | Line: " + message.lineNumber() +
+                    " | Source: " + message.sourceId()
+                );
+
+                return true;
+            }
+        });
+
         WebSettings settings = webView.getSettings();
+
         settings.setJavaScriptEnabled(true);
         settings.setDomStorageEnabled(true);
         settings.setDatabaseEnabled(true);
         settings.setMediaPlaybackRequiresUserGesture(false);
+
         settings.setMixedContentMode(
             WebSettings.MIXED_CONTENT_COMPATIBILITY_MODE
         );
@@ -61,6 +82,10 @@ public class MainActivity extends Activity {
             ) {
                 super.onReceivedError(view, request, error);
 
+                Log.e("AMUDA_WEBVIEW",
+                    "Network Error: " + error.getDescription()
+                );
+
                 if (request.isForMainFrame()) {
                     showLocalVersion();
                 }
@@ -73,6 +98,10 @@ public class MainActivity extends Activity {
                 android.webkit.WebResourceResponse response
             ) {
                 super.onReceivedHttpError(view, request, response);
+
+                Log.e("AMUDA_WEBVIEW",
+                    "HTTP Error: " + response.getStatusCode()
+                );
 
                 if (request.isForMainFrame() &&
                     response.getStatusCode() >= 400) {
@@ -98,3 +127,4 @@ public class MainActivity extends Activity {
         }
     }
 }
+```
